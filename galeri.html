@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri ShoeHelmet.ID</title>
+  <link rel="stylesheet" href="dist/output.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#65A373',
+            dark: '#0B0C10',
+            darkSec: '#16171B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .admin-badge {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.8;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#0B0C10] text-white font-sans antialiased overflow-x-hidden selection:bg-[#65A373] selection:text-white">
+<div id="welcomeBanner" style="display: none;" class="fixed top-20 left-1/2 transform -translate-x-1/2 z-40 bg-primary/90 backdrop-blur-md text-white px-6 py-3 rounded-full shadow-lg border border-white/20">
+    <p class="text-sm font-semibold flex items-center gap-2">
+      <i class="fas fa-check-circle"></i>
+      <span id="welcomeText">Selamat datang!</span>
+    </p>
+  </div>
+  <header
+    class="fixed top-0 w-full z-50 px-6 md:px-12 py-4 bg-[#0B0C10]/90 backdrop-blur-md border-b border-white/5 shadow-2xl transition-all">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+
+      <div class="flex items-center">
+        <span class="text-2xl font-extrabold tracking-tight text-white">
+          ShoeHelmet.ID<span class="text-[#65A373]">.</span>
+        </span>
+      </div>
+
+      <nav
+        class="hidden md:flex items-center gap-4 bg-[#16171B] rounded-full p-1 border border-white/10 shadow-2xl backdrop-blur-sm">
+
+
+        <a href="index.html" class="text-gray-400 hover:text-white px-10 py-3 font-medium text-base transition rounded-full hover:bg-white/5">
+          Home
+        </a>
+
+        <a href="daftarharga.html"
+          class="text-gray-400 hover:text-white px-10 py-3 font-medium text-base transition rounded-full hover:bg-white/5">
+          Booking
+        </a>
+
+        <a href="galeri.html" class="bg-[#65A373] text-white px-10 py-3 rounded-full font-medium text-base transition hover:bg-[#52875e] shadow-lg shadow-[#65A373]/20">
+          Galeri
+        </a>
+
+        <a href="contact.html"
+          class="text-gray-400 hover:text-white px-10 py-3 font-medium text-base transition rounded-full hover:bg-white/5">
+          Contact
+        </a>
+
+        <a href="dashboard.html" id="dashboardLink" style="display: none;" class="text-yellow-400 hover:text-yellow-300 px-10 py-3 font-medium text-base transition rounded-full hover:bg-white/5 flex items-center gap-2 relative">
+          <i class="fas fa-chart-line"></i>
+          <span>Dashboard</span>
+          <span class="admin-badge absolute -top-1 -right-1 w-2 h-2 rounded-full"></span>
+        </a>
+      </nav>
+
+      <div class="hidden sm:flex items-center gap-2">
+        <button
+          class="w-10 h-10 flex items-center justify-center bg-[#16171B] rounded-xl text-gray-400 hover:text-white border border-white/5 transition hover:bg-white/10">
+          <a
+            href="https://wa.me/6285881872733?text=Halo%20Admin%2C%20saya%20mau%20tanya%20tentang%20layanan%20cuci%20sepatu%20dan%20helm.%20Bisa%20minta%20daftar%20harganya%3F">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 8h10M7 12h4m1 8a9 9 0 110-18 9 9 0 010 18z" />
+              <a href=""></a>
+            </svg>
+          </a>
+        </button>
+
+        <button
+          class="w-10 h-10 flex items-center justify-center bg-[#16171B] rounded-xl text-gray-400 hover:text-white border border-white/5 transition hover:bg-white/10">
+          <a href="https://www.instagram.com/shoehalmet/">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zm8.75 2a.75.75 0 110 1.5.75.75 0 010-1.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" />
+            </svg>
+          </a>
+        </button>
+
+        <button
+          class="w-10 h-10 flex items-center justify-center bg-[#16171B] rounded-xl text-gray-400 hover:text-white border border-white/5 transition hover:bg-white/10">
+          <a href="mailto:pencuciansepatudanhelm@gmail.com">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M4 4h16v16H4V4zm8 9l8-5V6l-8 5-8-5v2l8 5z" />
+            </svg>
+          </a>
+        </button>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="login.html" id="loginBtn" class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-xl font-semibold flex items-center gap-2 transition shadow-[0_0_20px_-5px_rgba(101,163,115,0.4)]">
+          <i class="fas fa-sign-in-alt"></i>
+          Login
+        </a>
+
+        <div class="flex items-center gap-3 bg-darkSec px-3 py-2 rounded-xl border border-white/10" id="userProfile" style="display:none;">
+          <div class="text-right">
+            <p class="text-sm font-bold text-white" id="userName">Loading...</p>
+            <p class="text-xs" id="userRole">Loading...</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center bg-primary">
+            <img id="userAvatar" src="" alt="Avatar" class="w-full h-full object-cover">
+          </div>
+          <button onclick="handleLogout()" class="ml-2 px-3 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg transition text-sm">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+  </header>
+
+  <main class="pt-28 px-6">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+      <img src="https://shoesandcare.com/storage/gambar_post/fileName1636297419.jpg"
+        class="w-full aspect-square object-cover rounded-xl" alt="Cuci sepatu">
+
+      <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/01jq72b3cskenmffzs97a1pt0n.jpg"
+        class="w-full aspect-square object-cover rounded-xl" alt="Sneaker cleaning">
+
+      <img src="https://bogor24update.id/wp-content/uploads/2024/09/cleanfirst.shoe_20240808_p_3429870491874962629_2_3429870482001542984.jpg"
+        class="w-full aspect-square object-cover rounded-xl" alt="Sepatu sneakers">
+
+      <img src="https://static.wixstatic.com/media/4c0874_e739659cfcf34df6b11185b05b8be3b3~mv2.png/v1/fill/w_568,h_352,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/4c0874_e739659cfcf34df6b11185b05b8be3b3~mv2.png"
+        class="w-full aspect-square object-cover rounded-xl" alt="Detail sepatu bersih">
+
+      <img src="https://asset.kompas.com/crops/8VPokRWEKaDqKC2vMGTmC4iUULc=/0x0:719x479/1200x800/data/photo/2022/05/19/6285c52c5a8c1.jpg"
+        class="w-full aspect-square object-cover rounded-xl" alt="Helm motor">
+
+      <img src="https://www.vibizmedia.com/wp-content/uploads/2019/11/Shoes-laundry-Foto-Ezra-Judah1.jpg"
+        class="w-full aspect-square object-cover rounded-xl" alt="Helm full face">
+
+      <img src="https://cdn.rri.co.id/berita/Meulaboh/o/1716447636397-WhatsApp_Image_2024-05-23_at_14.00.08/d1qn1zpfwzca9rz.jpeg"
+        class="w-full aspect-square object-cover rounded-xl" alt="Cuci sepatu manual">
+
+      <img src="https://images.tokopedia.net/img/KRMmCm/2023/10/13/79ad7ce6-5839-461c-a174-55ac80675825.jpg"
+        class="w-full aspect-square object-cover rounded-xl" alt="Sneaker premium">
+
+    </div>
+  </main>
+
+
+  <footer class="border-t border-white/5 bg-darkSec py-8 text-center mt-auto"></footer>
+  <footer class="bg-[#050608] border-t border-white/5 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+
+        <div class="space-y-4">
+          <span class="text-2xl font-extrabold tracking-tight text-white">
+            ShoeHelmet.ID<span class="text-[#65A373]">.</span>
+          </span>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            Spesialis perawatan sepatu dan helm premium. Kembalikan kilau gear kesayanganmu seperti baru lagi.
+          </p>
+          <div class="flex gap-4 pt-2">
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-[#16171B] flex items-center justify-center text-gray-400 hover:bg-[#65A373] hover:text-white transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-10 h-10 rounded-full bg-[#16171B] flex items-center justify-center text-gray-400 hover:bg-[#65A373] hover:text-white transition">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+            <h4 class="text-white font-bold mb-6">Menu</h4>
+            <ul class="space-y-3 text-sm text-gray-500">
+              <li><a href="index.html" class="hover:text-[#65A373] transition">Home</a></li>
+              <li><a href="daftarharga.html" class="hover:text-[#65A373] transition">Layanan</a></li>
+              <li><a href="galeri.html" class="hover:text-[#65A373] transition">Galeri</a></li>
+              <li><a href="bookingpage.html" class="hover:text-[#65A373] transition">Tracking Order</a></li>
+            </ul>
+          </div>
+
+
+        <div>
+          <h4 class="text-white font-bold mb-6">Layanan</h4>
+          <ul class="space-y-3 text-sm text-gray-500">
+            <li><a href="#" class="hover:text-[#65A373] transition">Fast Clean</a></li>
+            <li><a href="#" class="hover:text-[#65A373] transition">Deep Clean</a></li>
+            <li><a href="#" class="hover:text-[#65A373] transition">Unyellowing</a></li>
+            <li><a href="#" class="hover:text-[#65A373] transition">Repaint & Custom</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-6">Dapatkan Promo</h4>
+          <p class="text-gray-500 text-sm mb-4">Diskon 20% untuk pencucian pertama!</p>
+          <form class="flex gap-2">
+            <input type="email" placeholder="Email kamu"
+              class="w-full bg-[#16171B] border border-white/10 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-[#65A373] transition">
+            <button class="bg-[#65A373] hover:bg-[#52875e] text-white px-4 py-2 rounded-lg transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3">
+                </path>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-600 text-sm">
+          &copy; <span id="year"></span> ShoeHelmet.ID. All rights reserved.
+        </p>
+        <div class="flex gap-6 text-sm text-gray-600">
+          <a href="#" class="hover:text-white transition">Privacy Policy</a>
+          <a href="#" class="hover:text-white transition">Terms of Service</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+   <script src="backend/auth.js"></script>
+  <script src="backend/script.js"></script>
+  
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const currentUser = auth.getCurrentUser();
+      
+      if (currentUser) {
+        const welcomeBanner = document.getElementById('welcomeBanner');
+        const welcomeText = document.getElementById('welcomeText');
+        
+        welcomeText.textContent = `Selamat datang, ${currentUser.name}! ${auth.isAdmin() ? '(Admin)' : ''}`;
+        welcomeBanner.style.display = 'block';
+        
+        setTimeout(() => {
+          welcomeBanner.style.opacity = '0';
+          welcomeBanner.style.transition = 'opacity 0.5s';
+          setTimeout(() => {
+            welcomeBanner.style.display = 'none';
+          }, 500);
+        }, 3000);
+      }
+    });
+  </script>
+</body>
+
+</html>

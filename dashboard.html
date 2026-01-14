@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - ShoeHelmet.ID</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#65A373',
+                        dark: '#0B0C10',
+                        darkSec: '#16171B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .nav-link.active {
+            background-color: #65A373;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <aside class="fixed top-0 left-0 h-full w-64 bg-darkSec text-white shadow-xl z-50">
+        <div class="p-6 border-b border-white/10">
+            <h1 class="text-2xl font-extrabold tracking-tight">
+                ShoeHelmet.ID<span class="text-primary">.</span>
+            </h1>
+            <p class="text-xs text-gray-400 mt-1">Admin Dashboard</p>
+        </div>
+
+        <nav class="p-4 space-y-2">
+            <a href="#dashboard" onclick="showSection('dashboard')"
+                class="nav-link active flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+                <i class="fas fa-home w-5"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#orders" onclick="showSection('orders')"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+                <i class="fas fa-shopping-cart w-5"></i>
+                <span>Pesanan</span>
+                <span class="ml-auto bg-red-500 text-white text-xs px-2 py-1 rounded-full"
+                    id="pendingOrdersBadge">0</span>
+            </a>
+            <a href="#customers" onclick="showSection('customers')"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+                <i class="fas fa-users w-5"></i>
+                <span>Pelanggan</span>
+            </a>
+            <a href="#services" onclick="showSection('services')"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+                <i class="fas fa-concierge-bell w-5"></i>
+                <span>Layanan</span>
+            </a>
+            <a href="#reports" onclick="showSection('reports')"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+                <i class="fas fa-chart-bar w-5"></i>
+                <span>Laporan</span>
+            </a>
+            <a href="#settings" onclick="showSection('settings')"
+                class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition">
+                <i class="fas fa-cog w-5"></i>
+                <span>Pengaturan</span>
+            </a>
+        </nav>
+
+        <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-white/10 space-y-2">
+            <a href="index.html"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition text-gray-400 hover:text-white">
+                <i class="fas fa-globe w-5"></i>
+                <span>Ke Website</span>
+            </a>
+            <button onclick="handleLogout()"
+                class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-red-500/10 transition text-red-400 hover:text-red-300">
+                <i class="fas fa-sign-out-alt w-5"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="ml-64 p-8">
+        <header class="mb-8 flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800" id="pageTitle">Dashboard</h1>
+                <p class="text-gray-500">Selamat datang kembali, <span id="adminName">Admin</span></p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="loadDashboardData()" class="p-3 bg-white rounded-xl shadow hover:shadow-lg transition"
+                    title="Refresh Data">
+                    <i class="fas fa-sync text-gray-600"></i>
+                </button>
+                <div class="flex items-center gap-3 bg-white p-2 pr-4 rounded-xl shadow">
+                    <div class="w-10 h-10 bg-primary rounded-lg overflow-hidden flex items-center justify-center">
+                        <img id="adminAvatarTop" src="" alt="Avatar" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-gray-800" id="adminNameTop">Admin</p>
+                        <p class="text-xs text-gray-500">Administrator</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div id="section-dashboard" class="section">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-blue-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-shopping-cart text-blue-500 text-xl"></i>
+                        </div>
+                        <span class="text-xs text-green-500 font-bold">+12%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800" id="statTotalOrders">0</h3>
+                    <p class="text-gray-500 text-sm">Pesanan Bulan Ini</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-primary">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-money-bill-wave text-primary text-xl"></i>
+                        </div>
+                        <span class="text-xs text-green-500 font-bold">+8%</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800" id="statTotalRevenue">Rp 0</h3>
+                    <p class="text-gray-500 text-sm">Pendapatan Bulan Ini</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-yellow-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-clock text-yellow-500 text-xl"></i>
+                        </div>
+                        <span class="text-xs text-red-500 font-bold" id="statPendingCount">0</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800" id="statPendingOrders">0</h3>
+                    <p class="text-gray-500 text-sm">Pesanan Pending</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-l-4 border-purple-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-users text-purple-500 text-xl"></i>
+                        </div>
+                        <span class="text-xs text-green-500 font-bold">+24</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800" id="statTotalCustomers">0</h3>
+                    <p class="text-gray-500 text-sm">Total Pelanggan</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Pendapatan 6 Bulan Terakhir</h3>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Layanan Populer</h3>
+                    <canvas id="servicesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">Pesanan Terbaru</h3>
+                    <button onclick="showSection('orders')"
+                        class="text-primary hover:text-primary/80 text-sm font-semibold">
+                        Lihat Semua <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full" id="recentOrdersTable">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">ID</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Pelanggan</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Layanan</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Tanggal</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Status</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersBody">
+                            <tr>
+                                <td colspan="6" class="text-center py-8 text-gray-400">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6 mt-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Aktivitas Terbaru</h3>
+                <div class="space-y-3" id="recentActivitiesContainer">
+                    <p class="text-gray-400 text-sm">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-orders" class="section hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center justify-between">
+                    <span>Semua Pesanan</span>
+                    <button onclick="loadOrdersData()" class="text-sm text-primary hover:text-primary/80">
+                        <i class="fas fa-sync mr-1"></i> Refresh
+                    </button>
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">ID</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Pelanggan</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Layanan</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Qty</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Tanggal</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Status</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Total</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allOrdersBody">
+                            <tr>
+                                <td colspan="8" class="text-center py-8 text-gray-400">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-customers" class="section hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Data Pelanggan</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">ID</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Nama</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Email</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Phone</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Role</th>
+                                <th class="text-left py-3 px-4 text-gray-600 font-semibold">Terdaftar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersBody">
+                            <tr>
+                                <td colspan="6" class="text-center py-8 text-gray-400">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-services" class="section hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Kelola Layanan</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="border border-gray-200 rounded-xl p-4">
+                        <h4 class="font-bold text-gray-800">Fast Clean</h4>
+                        <p class="text-gray-500 text-sm mt-2">Pembersihan cepat sepatu</p>
+                        <p class="text-primary font-bold mt-3">Rp 35.000</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4">
+                        <h4 class="font-bold text-gray-800">Deep Clean</h4>
+                        <p class="text-gray-500 text-sm mt-2">Pembersihan menyeluruh</p>
+                        <p class="text-primary font-bold mt-3">Rp 60.000</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4">
+                        <h4 class="font-bold text-gray-800">Unyellowing</h4>
+                        <p class="text-gray-500 text-sm mt-2">Putihkan sole kuning</p>
+                        <p class="text-primary font-bold mt-3">Rp 50.000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="section-reports" class="section hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Laporan & Statistik</h3>
+                <p class="text-gray-500">Lihat laporan lengkap bisnis Anda.</p>
+            </div>
+        </div>
+
+        <div id="section-settings" class="section hidden">
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Pengaturan</h3>
+                <p class="text-gray-500">Atur preferensi sistem.</p>
+            </div>
+        </div>
+
+    </main>
+    <script src="backend/dashboard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="backend/auth.js"></script>
+    <script>
+        if (!auth.requireAuth('admin')) {
+        }
+
+        if (auth.currentUser) {
+            document.getElementById('adminName').textContent = auth.currentUser.name;
+            document.getElementById('adminNameTop').textContent = auth.currentUser.name;
+            if (auth.currentUser.avatar) {
+                document.getElementById('adminAvatarTop').src = auth.currentUser.avatar;
+            }
+        }
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            document.getElementById('section-' + sectionName).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active', 'bg-primary'));
+            event.target.closest('.nav-link').classList.add('active', 'bg-primary');
+
+            const titles = {
+                dashboard: 'Dashboard',
+                orders: 'Kelola Pesanan',
+                customers: 'Data Pelanggan',
+                services: 'Kelola Layanan',
+                reports: 'Laporan & Statistik',
+                settings: 'Pengaturan'
+            };
+            document.getElementById('pageTitle').textContent = titles[sectionName];
+
+            if (sectionName === 'orders') loadOrdersData();
+            if (sectionName === 'customers') loadCustomersData();
+        }
+
+        function loadDashboardData() {
+            const stats = auth.getStats();
+
+            document.getElementById('statTotalOrders').textContent = stats.totalOrders || 0;
+            document.getElementById('statTotalRevenue').textContent = formatCurrency(stats.totalRevenue || 0);
+            document.getElementById('statPendingOrders').textContent = stats.pendingOrders || 0;
+            document.getElementById('statTotalCustomers').textContent = stats.totalCustomers || 0;
+            document.getElementById('statPendingCount').textContent = stats.pendingOrders || 0;
+            document.getElementById('pendingOrdersBadge').textContent = stats.pendingOrders || 0;
+
+            loadRecentOrders();
+            loadRecentActivities();
+        }
+
+        function loadRecentOrders() {
+            const orders = auth.getAllOrders();
+            const recentOrders = orders.slice(-5).reverse();
+            const tbody = document.getElementById('recentOrdersBody');
+
+            if (recentOrders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-gray-400">Belum ada pesanan</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = recentOrders.map(order => `
+        <tr class="border-b hover:bg-gray-50">
+          <td class="py-3 px-4 text-sm">${order.id}</td>
+          <td class="py-3 px-4">${order.customerName}</td>
+          <td class="py-3 px-4">${order.service}</td>
+          <td class="py-3 px-4">${formatDate(order.createdAt)}</td>
+          <td class="py-3 px-4">${getStatusBadge(order.status)}</td>
+          <td class="py-3 px-4 font-bold">${formatCurrency(order.total)}</td>
+        </tr>
+      `).join('');
+        }
+
+        function loadRecentActivities() {
+            const activities = auth.getRecentActivities(5);
+            const container = document.getElementById('recentActivitiesContainer');
+
+            if (activities.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-sm">Belum ada aktivitas</p>';
+                return;
+            }
+
+            container.innerHTML = activities.map(activity => `
+        <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
+          <div class="w-8 h-8 bg-primary/20 rounded-lg flex items-center justify-center shrink-0">
+            <i class="fas fa-${getActivityIcon(activity.action)} text-primary text-sm"></i>
+          </div>
+          <div class="flex-1">
+            <p class="text-sm text-gray-800">${activity.description}</p>
+            <p class="text-xs text-gray-500 mt-1">${formatDateTime(activity.timestamp)}</p>
+          </div>
+        </div>
+      `).join('');
+        }
+
+        function loadOrdersData() {
+            const orders = auth.getAllOrders();
+            const tbody = document.getElementById('allOrdersBody');
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center py-8 text-gray-400">Belum ada pesanan</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = orders.reverse().map(order => `
+        <tr class="border-b hover:bg-gray-50">
+          <td class="py-3 px-4 text-sm">${order.id}</td>
+          <td class="py-3 px-4">
+            <div>
+              <p class="font-semibold">${order.customerName}</p>
+              <p class="text-xs text-gray-500">${order.phone}</p>
+            </div>
+          </td>
+          <td class="py-3 px-4">${order.service}</td>
+          <td class="py-3 px-4 text-center">${order.quantity}</td>
+          <td class="py-3 px-4">${formatDate(order.createdAt)}</td>
+          <td class="py-3 px-4">${getStatusBadge(order.status)}</td>
+          <td class="py-3 px-4 font-bold">${formatCurrency(order.total)}</td>
+          <td class="py-3 px-4">
+            <select onchange="updateOrderStatus('${order.id}', this.value)" class="text-sm border border-gray-300 rounded px-2 py-1">
+              <option value="">Ubah Status</option>
+              <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option>
+              <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>Processing</option>
+              <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>Completed</option>
+              <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        function updateOrderStatus(orderId, newStatus) {
+            if (!newStatus) return;
+
+            const result = auth.updateOrderStatus(orderId, newStatus);
+
+            if (result.success) {
+                alert(`✅ Status pesanan ${orderId} diubah menjadi ${newStatus}`);
+                loadOrdersData();
+                loadDashboardData();
+            } else {
+                alert('❌ Gagal mengubah status: ' + result.message);
+            }
+        }
+
+        function loadCustomersData() {
+            const customers = auth.getAllUsers();
+            const tbody = document.getElementById('customersBody');
+
+            tbody.innerHTML = customers.map(customer => `
+        <tr class="border-b hover:bg-gray-50">
+          <td class="py-3 px-4">${customer.id}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-3">
+              <img src="${customer.avatar}" alt="${customer.name}" class="w-8 h-8 rounded-lg">
+              <span class="font-semibold">${customer.name}</span>
+            </div>
+          </td>
+          <td class="py-3 px-4">${customer.email}</td>
+          <td class="py-3 px-4">${customer.phone}</td>
+          <td class="py-3 px-4">
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${customer.role === 'admin'
+                    ? 'bg-yellow-100 text-yellow-700'
+                    : 'bg-green-100 text-green-700'
+                }">
+              ${customer.role.toUpperCase()}
+            </span>
+          </td>
+          <td class="py-3 px-4">${formatDate(customer.createdAt)}</td>
+        </tr>
+      `).join('');
+        }
+
+        function getStatusBadge(status) {
+            const badges = {
+                pending: '<span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold">Pending</span>',
+                processing: '<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">Processing</span>',
+                completed: '<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold">Completed</span>',
+                cancelled: '<span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold">Cancelled</span>'
+            };
+            return badges[status] || badges.pending;
+        }
+
+        function getActivityIcon(action) {
+            const icons = {
+                login: 'sign-in-alt',
+                logout: 'sign-out-alt',
+                register: 'user-plus',
+                order: 'shopping-cart',
+                order_update: 'edit'
+            };
+            return icons[action] || 'circle';
+        }
+
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                datasets: [{
+                    label: 'Pendapatan (Juta)',
+                    data: [5.2, 6.8, 7.1, 6.5, 7.8, 8.5],
+                    borderColor: '#65A373',
+                    backgroundColor: 'rgba(101, 163, 115, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        const servicesCtx = document.getElementById('servicesChart').getContext('2d');
+        new Chart(servicesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Deep Clean', 'Fast Clean', 'Unyellowing', 'Repaint', 'Helmet Care'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: ['#65A373', '#3B82F6', '#F59E0B', '#EF4444', '#8B5CF6']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        loadDashboardData();
+        console.log('✅ Dashboard initialized');
+    </script>
+
+</body>
+
+</html>

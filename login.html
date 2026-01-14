@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Login | ShoeHelmet.ID</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f0f0f;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .auth-form {
+      width: 40%;
+      background: #0b0b0b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      color: #fff;
+      box-shadow: 0 0 40px rgba(0,0,0,.5);
+    }
+
+    .login-box h3 {
+      color: #6fbf8f;
+      font-weight: 700;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .login-box > p {
+      color: #aaa;
+      margin-bottom: 30px;
+    }
+
+    .form-group label {
+      color: #ccc;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      background: #1c1c1c;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      transition: all 0.3s;
+    }
+
+    .form-control:focus {
+      background: #252525;
+      border-color: #6fbf8f;
+      box-shadow: 0 0 0 3px rgba(111, 191, 143, 0.1);
+      color: #fff;
+    }
+
+    .form-control::placeholder {
+      color: #666;
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #6fbf8f, #5aa97a);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 14px;
+      border-radius: 10px;
+      transition: all 0.3s;
+      font-size: 16px;
+    }
+
+    .btn-green:hover {
+      background: linear-gradient(135deg, #5aa97a, #4a8f6a);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(111, 191, 143, 0.3);
+      color: #fff;
+    }
+
+    .switch-link {
+      color: #6fbf8f;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .switch-link:hover {
+      color: #8ee0b5;
+    }
+
+    .error-message {
+      color: #ff6b6b;
+      font-size: 12px;
+      margin-top: 5px;
+      display: block;
+    }
+
+    .demo-credentials {
+      background: rgba(111, 191, 143, 0.1);
+      border: 1px solid rgba(111, 191, 143, 0.3);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    .demo-credentials h6 {
+      color: #6fbf8f;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .demo-credentials p {
+      color: #aaa;
+      font-size: 12px;
+      margin: 5px 0;
+    }
+
+    .demo-credentials strong {
+      color: #fff;
+    }
+
+    .auth-brand {
+      width: 60%;
+      background: linear-gradient(135deg, #1f4d35, #0f2f22);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-brand::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(111, 191, 143, 0.1), transparent);
+      top: -250px;
+      right: -250px;
+    }
+
+    .brand {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand h1 {
+      font-size: 52px;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .brand h1 span {
+      color: #8ee0b5;
+    }
+
+    .brand > p {
+      font-size: 18px;
+      color: #b8d8c7;
+      margin-bottom: 40px;
+    }
+
+    .feature {
+      margin-top: 40px;
+      text-align: left;
+      display: inline-block;
+    }
+
+    .feature div {
+      margin-bottom: 15px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+    }
+
+    .feature i {
+      color: #8ee0b5;
+      margin-right: 12px;
+      font-size: 20px;
+      width: 24px;
+    }
+
+    .back-link {
+      color: #6fbf8f;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+      transition: all 0.3s;
+    }
+
+    .back-link:hover {
+      color: #8ee0b5;
+      transform: translateX(-5px);
+    }
+
+    @media(max-width: 991px) {
+      .auth-brand { display: none; }
+      .auth-form { width: 100%; }
+    }
+
+    .loading {
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .loading::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 20px;
+      height: 20px;
+      border: 3px solid #fff;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="auth-wrapper">
+
+  <div class="auth-form">
+    
+    <div class="login-box" id="loginBox">
+      <h3 class="text-center">Selamat Datang!</h3>
+      <p class="text-center">Login untuk melanjutkan</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" id="loginEmail" name="email" placeholder="Masukkan email Anda" required>
+          <span class="error-message" id="loginEmailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" id="loginPassword" name="password" placeholder="Masukkan password" required>
+          <span class="error-message" id="loginPasswordError"></span>
+        </div>
+
+        <div class="form-group">
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="rememberMe">
+            <label class="custom-control-label" for="rememberMe" style="color: #aaa;">Ingat saya</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-green btn-block" id="loginButton">
+          <i class="fas fa-sign-in-alt"></i> Login Sekarang
+        </button>
+      </form>
+
+      <div class="demo-credentials">
+        <h6><i></i>📢 Informasi</h6>
+        <p><strong>Pastikan</strong> email yang Anda masukkan sudah terverifikasi untuk bisa melakukan tracking status cuci secara real-time.</p>
+      </div>
+
+      <p class="mt-3 text-center" style="color: #aaa; font-size: 14px;">
+        Belum punya akun?
+        <span class="switch-link" onclick="showRegister()">Daftar sekarang</span>
+      </p>
+
+      <div class="text-center">
+        <a href="index.html" class="back-link">
+          <i class="fas fa-arrow-left"></i> Kembali ke Home
+        </a>
+      </div>
+    </div>
+
+    <div class="login-box d-none" id="registerBox">
+      <h3 class="text-center">Buat Akun Baru</h3>
+      <p class="text-center">Daftar untuk pengalaman terbaik</p>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" class="form-control" id="registerName" placeholder="Masukkan nama lengkap" required>
+          <span class="error-message" id="registerNameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" class="form-control" id="registerEmail" placeholder="Masukkan email Anda" required>
+          <span class="error-message" id="registerEmailError"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Nomor WhatsApp</label>
+          <input type="tel" class="form-control" id="registerPhone" placeholder="08xxxxxxxxxx" required>
+          <span class="error-message" id="registerPhoneError"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" class="form-control" id="registerPassword" placeholder="Minimal 6 karakter" required>
+          <span class="error-message" id="registerPasswordError"></span>
+        </div>
+
+        <div class="form-group">
+          <label>Konfirmasi Password</label>
+          <input type="password" class="form-control" id="registerConfirmPassword" placeholder="Ketik ulang password" required>
+          <span class="error-message" id="registerConfirmPasswordError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-green btn-block" id="registerButton">
+          <i class="fas fa-user-plus"></i> Daftar Sekarang
+        </button>
+      </form>
+
+      <p class="mt-3 text-center" style="color: #aaa; font-size: 14px;">
+        Sudah punya akun?
+        <span class="switch-link" onclick="showLogin()">Login di sini</span>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="auth-brand">
+    <div class="brand">
+      <h1>ShoeHelmet<span>.ID</span></h1>
+      <p>Layanan cuci sepatu dan helm profesional</p>
+
+      <div class="feature">
+        <div>
+          <i class="fas fa-check-circle"></i>
+          <span>Bersih Maksimal & Wangi</span>
+        </div>
+        <div>
+          <i class="fas fa-spray-can"></i>
+          <span>Menggunakan Chemical Premium</span>
+        </div>
+        <div>
+          <i class="fas fa-clock"></i>
+          <span>Proses Cepat 24 Jam</span>
+        </div>
+        <div>
+          <i class="fas fa-truck"></i>
+          <span>Layanan Antar Jemput</span>
+        </div>
+        <div>
+          <i class="fas fa-shield-alt"></i>
+          <span>Garansi Cuci Ulang</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="backend/auth.js"></script>
+
+<script>
+  if (auth.isLoggedIn()) {
+    if (auth.isAdmin()) {
+      window.location.href = 'dashboard.html';
+    } else {
+      window.location.href = 'index.html';
+    }
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+  }
+
+  function showRegister() {
+    clearErrors();
+    document.getElementById('loginBox').classList.add('d-none');
+    document.getElementById('registerBox').classList.remove('d-none');
+  }
+
+  function showLogin() {
+    clearErrors();
+    document.getElementById('registerBox').classList.add('d-none');
+    document.getElementById('loginBox').classList.remove('d-none');
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    clearErrors();
+    
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const button = document.getElementById('loginButton');
+    
+    if (!email) {
+      document.getElementById('loginEmailError').textContent = 'Email harus diisi';
+      return;
+    }
+    
+    if (!password) {
+      document.getElementById('loginPasswordError').textContent = 'Password harus diisi';
+      return;
+    }
+    
+    button.classList.add('loading');
+    button.disabled = true;
+    
+    setTimeout(() => {
+      const result = auth.login(email, password);
+      
+      button.classList.remove('loading');
+      button.disabled = false;
+      
+      if (result.success) {
+        const userName = result.user.name;
+        const userRole = result.user.role === 'admin' ? 'Administrator' : 'User';
+        
+        alert(`✅ Login Berhasil!\n\nSelamat datang, ${userName}\nRole: ${userRole}`);
+        
+        setTimeout(() => {
+          if (result.user.role === 'admin') {
+            window.location.href = 'dashboard.html';
+          } else {
+            window.location.href = 'index.html';
+          }
+        }, 500);
+      } else {
+        document.getElementById('loginPasswordError').textContent = result.message;
+      }
+    }, 800);
+  });
+
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    clearErrors();
+    
+    const name = document.getElementById('registerName').value.trim();
+    const email = document.getElementById('registerEmail').value.trim();
+    const phone = document.getElementById('registerPhone').value.trim();
+    const password = document.getElementById('registerPassword').value;
+    const confirmPassword = document.getElementById('registerConfirmPassword').value;
+    const button = document.getElementById('registerButton');
+    
+    let hasError = false;
+    
+    if (!name || name.length < 3) {
+      document.getElementById('registerNameError').textContent = 'Nama minimal 3 karakter';
+      hasError = true;
+    }
+    
+    if (!email || !email.includes('@')) {
+      document.getElementById('registerEmailError').textContent = 'Email tidak valid';
+      hasError = true;
+    }
+    
+    if (!phone || phone.length < 10) {
+      document.getElementById('registerPhoneError').textContent = 'Nomor WhatsApp tidak valid';
+      hasError = true;
+    }
+    
+    if (!password || password.length < 6) {
+      document.getElementById('registerPasswordError').textContent = 'Password minimal 6 karakter';
+      hasError = true;
+    }
+    
+    if (password !== confirmPassword) {
+      document.getElementById('registerConfirmPasswordError').textContent = 'Password tidak cocok';
+      hasError = true;
+    }
+    
+    if (hasError) return;
+    
+    button.classList.add('loading');
+    button.disabled = true;
+    
+    setTimeout(() => {
+      const result = auth.register({ name, email, phone, password });
+      
+      button.classList.remove('loading');
+      button.disabled = false;
+      
+      if (result.success) {
+        alert(`✅ Registrasi Berhasil!\n\nSelamat datang, ${name}!\nSilakan login dengan akun Anda.`);
+        showLogin();
+        document.getElementById('loginEmail').value = email;
+      } else {
+        document.getElementById('registerEmailError').textContent = result.message;
+      }
+    }, 800);
+  });
+</script>
+
+</body>
+</html>
